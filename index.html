@@ -922,12 +922,12 @@ function sceneMenu(c, W, H, couches, t) {
   const cx = W / 2, larg = Math.min(W * .27, H * .62), sol = x => H * .84 - H * .24 * Math.exp(-Math.pow((x - cx) / larg, 4) * .5) - H * .02 * Math.cos((x - cx) / W * 5);
   const E = H * .062, pts = []; for (let x = -10; x <= W + 20; x += 7) pts.push([x / E, sol(x) / E]);
   const mots = 'HILL RUSH', lw = .3; let tot = 0; for (const l of mots) tot += l === ' ' ? .34 : LETTRES[l][0] + lw + .17;
-  const h = Math.min(H * .25, W * .58 / tot), x0 = cx - tot * h / 2;
-  const xa = Math.max(W * .06, x0 - h * .95), xb = Math.min(W * .95, x0 + tot * h + h * .55), dur = 1.55, v = (xb - xa) / dur, t0 = (xa + W * .25) / v, cyc = t0 + dur + (W * 1.25 - xb) / v + .5;
+  const h = Math.min(H * .25, W * .56 / tot), x0 = cx - tot * h / 2;
+  const xa = Math.max(W * .035, x0 - h * 1.6), xb = Math.min(W * .97, x0 + tot * h + h * .9), dur = 1.55, v = (xb - xa) / dur, t0 = (xa + W * .25) / v, cyc = t0 + dur + (W * 1.25 - xb) / v + .5;
   const u = t % cyc; let px, py, ang, vol = false; const R = .43, corps = (.16 + .28 + R) * E;
   const tremplin = h * .42, ya = sol(xa) - tremplin, yb = sol(xb);
   if (u < t0) { px = -W * .25 + u * v; const d = clamp((px - (xa - h * 1.2)) / (h * 1.2), 0, 1); py = sol(px) - lisse(d) * tremplin; ang = -.42 * Math.sin(d * Math.PI * .5) * (d > 0 ? 1 : 0); }
-  else if (u < t0 + dur) { const k = (u - t0) / dur; px = lerp(xa, xb, k); py = lerp(ya, yb, k) - (lerp(ya, yb, k) - H * .2) * (1 - Math.pow(Math.abs(2 * k - 1), 4.2)); ang = -.42 - (TAU - .5) * lisse(clamp((k - .08) / .84, 0, 1)); vol = true; }
+  else if (u < t0 + dur) { const k = (u - t0) / dur; px = lerp(xa, xb, k); py = lerp(ya, yb, k) - (lerp(ya, yb, k) - H * .2) * (1 - Math.pow(Math.abs(2 * k - 1), k < .5 ? 6 : 9)); ang = -.42 - (TAU - .5) * lisse(clamp((k - .08) / .84, 0, 1)); vol = true; }
   else { px = xb + (u - t0 - dur) * v; py = sol(px); ang = Math.atan((sol(px + 4) - sol(px - 4)) / 8) + .1 * Math.exp(-(u - t0 - dur) * 6); }
   // décor de la colline
   c.save(); c.scale(E, E);
